@@ -10,8 +10,8 @@
 
 - Generate /etc/rndc.key
 
+      # rndc-confgen -a
 
-    # rndc-confgen -a
 
 # Fixing errors:
 
@@ -46,6 +46,7 @@ This error is raised because you don't have read access to `/etc/rndc.key`.
 - Give `rndc` the same group:
 
       # chgrp named `which rndc`
+
 
 - Make `rndc` setgid
 
