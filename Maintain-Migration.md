@@ -2,6 +2,7 @@ To migrate data from Maintain, use the following command:
 ```
 python manage.py maintain_migrate -h
 ```
+You will need appropriate permissions to get through the step that runs ```rndc reload```.
 If you need more fine-grained control over the process, you can also use the following commands:
 ```
 python manage.py dns_migrate -h
