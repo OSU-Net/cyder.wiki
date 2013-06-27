@@ -3,6 +3,7 @@
 - Found in `cyder/cydns/validation.py`:
 
     ```text
+"""
 CyAddressValueError
     This exception is thrown when an attempt is made to create/update a
     record with an invalid IP.
@@ -20,4 +21,5 @@ RecordExistsError
     RecordExistsError will be raised in these cases.
 
 An AddressRecord is an example of a model that raises this Exception.
+"""
     ```
