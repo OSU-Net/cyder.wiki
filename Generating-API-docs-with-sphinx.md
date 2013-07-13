@@ -22,10 +22,10 @@ cd docs
 make html
     ```
 
-- Run a web server at `docs/_build/html` on port $port:
+- Run a web server at `docs/_build/html`:
     ```none
 cd _build/html
 python -m SimpleHTTPServer $port
     ```
 
-- Go to localhost:$port in your browser.
+- Go to localhost:8000 (or whatever port you chose) in your browser.
