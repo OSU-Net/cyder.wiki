@@ -7,7 +7,7 @@ pip install sphinx
 
 ## Setup (once per installation)
 
-- Make sure you're on @drkitty's docs branch.
+- Until it's merged, get on drkitty's [docs](https://github.com/drkitty/cyder/tree/docs) branch.
 
 - Run `sphinx-apidoc`:
     ```none
