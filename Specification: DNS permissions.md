@@ -6,14 +6,14 @@ Containers can be given access to utilize zero or more Domains.  If a Container 
 
 If a Domain is assigned to multiple Containers, there is the potential for name/record conflicts.  In this case, names and records are available to be created on a first-come, first-served basis.  In the case where multiple identical names are valid (A-record, and CNAME record round-robins), these are not allowed to span multiple Containers.  Detailed restrictions on each record type are listed below, including non-permissions related validation specifications.
 
-# PTR
+### PTR
 
 - Validate IP (reverse domain) is in range/network allowed in current container.
 - Don't validate that the target exists or that the Container has permissions for use of the target domain.  - - Make sure target is not an IPv4/6 address.
 - Don't allow if IP is already in use on a static interface – even if DNS is disabled!
 - Don't allow if IP in dynamic range.
 
-# A
+### A
 
 - Validate name uses domain allowed in current container.
 - If name already exists in another container don't allow it to be created again in different container.
@@ -21,7 +21,7 @@ If a Domain is assigned to multiple Containers, there is the potential for name/
 - Validate target syntax – must be an IPv4/6 address.
 - Don't validate target IP is in any specific range/network we control.
 
-# CNAME
+### CNAME
 
 - validate domain is allowed in this container
 - if name already exists in another container don't allow it to be created again in different container.
