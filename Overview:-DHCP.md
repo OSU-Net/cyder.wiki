@@ -47,7 +47,7 @@ A Cyder network is built into a `subnet` or `subnet6` declaration that specifies
 #### Workgroups
 
 A Cyder workgroup is built into a `group`. A comment after the opening brace specifies the workgroup's name. (It has no syntactic importance but is useful for humans and helps `dhcp_compare` and `dhcp_compare2` compare DHCP configs.) The `group` contains the following things:
-- parameters built from the workgroup's `WorkgroupAV` objects
+- parameters built from the workgroup's WorkgroupAV objects
 - `host`s built from the workgroup's static and dynamic interfaces; each is identified by a hostname and contains the following things:
     - a `hardware ethernet` parameter built from the MAC address of the interface
     - for a static interface, a `fixed-address` parameter built from the IP address of the interface
