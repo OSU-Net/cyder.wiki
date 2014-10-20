@@ -24,7 +24,11 @@ A `host` declaration describes a client, uniquely identifying it and optionally 
 
 Certain Cyder objects correspond directly or indirectly to DHCP configuration declarations or parameters. When `dhcp_build` is run, those objects are built into a config file. (At OSU, this file is named `dhcpd.conf.data` and is `include`d into the main config file, `dhcpd.conf`, along with other files that aren't built by Cyder.)
 
-Certain DHCP parameters are automatically inserted into particular declarations. However, many Cyder objects that correspond to DHCP declarations allow a user to specify custom parameters via an EAV object. In Cyder terminology, a "option" is a DHCP parameter that specifies a DHCP option to send to clients to which it applies; a "statement" is a parameter that is not an "option".
+Some objects have a `dhcp_enabled` field. If it's false, the object is omitted from the configuration file.
+
+Certain DHCP parameters are automatically inserted into particular declarations. However, many Cyder objects that correspond to DHCP declarations allow a user to specify custom parameters via EAV objects. In Cyder terminology, a "option" is a DHCP parameter that specifies a DHCP option to send to clients to which it applies; a "statement" is a parameter that is not an "option".
+
+A Cyder interface is built into a `host` declaration that specifies the interface's hostname. It contains a `hardware ethernet` parameter specifying its MAC address. If the interface is static, the declaration also contains a `fixed-address` parameter specifying the interface's IP address.
 
 A Cyder network is built into a `subnet` or `subnet6` declaration that specifies its address and netmask. The `subnet` contains the following things:
     - parameters built from the network's "option" and "statement" NetworkAV objects
@@ -36,12 +40,12 @@ A Cyder network is built into a `subnet` or `subnet6` declaration that specifies
         - parameters built from the range's RangeAV objects whose attribute type is "option" or "statement"
 
 A Cyder workgroup is built into a `group`. A comment after the opening brace specifies the workgroup's name. (It has no syntactic importance but is useful for humans and helps `dhcp_compare` and `dhcp_compare2` compare DHCP configs.) The `group` contains the following things:
-    - parameters built from the workgroup's WorkgroupAV objects
+    - parameters built from the workgroup's `WorkgroupAV` objects
     - `host`s built from the workgroup's static and dynamic interfaces; each is identified by a hostname and contains the following things:
         - a `hardware ethernet` parameter built from the MAC address of the interface
         - for a static interface, a `fixed-address` parameter built from the IP address of the interface
 
-A Cyder VRF is built into a `class` with the same name as the VRF; the `class` is accompanied by `subclass` parameters that cause the `class` to match ***TODO***.
+A Cyder VRF is built into a `class` with the same name as the VRF; the `class` is accompanied by `subclass` parameters that cause the `class` to match any enabled interface in a range in a network in that VRF.
 
 ## Terse version
 
