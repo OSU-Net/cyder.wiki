@@ -18,7 +18,7 @@ A `class` declaration defines a set of clients. Clients can be included in a `cl
 
 A `group` declaration is just a container for declarations and statements. Cyder uses `group`s to apply DHCP parameters to sets of `host`s. A `group` corresponds to a Cyder workgroup.
 
-A `host` declaration describes a client, uniquely identifying it and optionally specifying DHCP options to pass to it whenever it requests an IP. If a client doesn't need a static IP address and doesn't need the server to send it any special DHCP options, it does not require a `host` declaration â€” the client can still be included in `class`es and those `class`es can be allowed in `pool`s. A `host` corresponds to a Cyder static or dynamic interface.
+A `host` declaration describes a client, uniquely identifying it and optionally specifying DHCP options to pass to it whenever it requests an IP. If a client doesn't need a static IP address and doesn't need the server to send it any special DHCP options, it does not require a `host` declaration — the client can still be included in `class`es and those `class`es can be allowed in `pool`s. A `host` corresponds to a Cyder static or dynamic interface.
 
 ### Cyder and DHCP
 
