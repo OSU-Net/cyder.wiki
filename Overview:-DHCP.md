@@ -31,6 +31,7 @@ Certain DHCP parameters are automatically inserted into particular declarations.
 A Cyder interface is built into a `host` declaration that specifies the interface's hostname. It contains a `hardware ethernet` parameter specifying its MAC address. If the interface is static, the declaration also contains a `fixed-address` parameter specifying the interface's IP address.
 
 A Cyder network is built into a `subnet` or `subnet6` declaration that specifies its address and netmask. The `subnet` contains the following things:
+
     - parameters built from the network's "option" and "statement" NetworkAV objects
     - `pool`s built from the network's ranges; each contains the following things:
         - a `range` or `range6` parameter built from the range's start and end addresses
