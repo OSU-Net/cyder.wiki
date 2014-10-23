@@ -12,15 +12,15 @@ Time       T1                            T2
  |          |
  |          |
  |          |
- |          | Select for object B      <---- B doesn't exist
- |          | if B doesn't exists:
- |          |    Create object A         ---
+ |          | Select for B             <---- B doesn't exist
+ |          | if B doesn't exist:
+ |          |    Create  A               ---
  |          | else:                       |
  |          |    Error("Msg to the user") |
  |          |                             |
- |          |                             | Select for A:   <--- T1 hasn't commited yet, so A doesn't exist
- |          |                             | if A doesn't exists:
- |          |                             |     Create B object
+ |          |                             | Select for A:   <--- T1 hasn't been committed yet, so A doesn't exist
+ |          |                             | if A doesn't exist:
+ |          |                             |     Create B
  |          |                             | else:
  |          |                             |     Error("Msg to user")
  |          |                             |
