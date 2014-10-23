@@ -1,4 +1,4 @@
-(a backup of http://people.mozilla.org/~juber/public/t1_t2_scenario.txt in case that ever disappears)
+(derived from http://people.mozilla.org/~juber/public/t1_t2_scenario.txt)
 
 ```text
 Assume REPEATABLE-READ or READ-COMMITTED
