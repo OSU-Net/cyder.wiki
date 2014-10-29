@@ -6,7 +6,7 @@ Hosts on the Internet are identified by their IP address. However, it would be i
 
 Domains are organized hierarchically in what is essentially a reverse [trie](https://en.wikipedia.org/wiki/Trie). The *root domain*, commonly denoted `.`, is the root of the tree. All other domains are ancestors of the root domain. The name of a child domain is formed by prepending a single label to the name of its parent. Thus, the domain `example.com` may have children `foo.example.com` or `bar.example.com` but not `bees.example.org`. Children of the root domain have one label and are referred to as *top-level domains* (*TLDs*). Examples include `com`, `org`, and `uk`.
 
-Data about a host is contained within *resource records* (records or RRs). A record
+Data about a host is contained within *resource records* (in the context of DNS, they're typically just called *records*). A record is associated with a domain and describes some aspect of it. For example, an `A` (address) record contains the IPv4 address of a domain.
 
 ## Cyder and DNS
 
