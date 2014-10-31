@@ -18,7 +18,7 @@ Most DNS records correspond to a Cyder model with the same name. The exception i
 
 Cyder's terminology and object model is somewhat nonstandard. Cyder-specific terminology will be presented in quotes if it conflicts with accepted usage.
 
-Because of the way the Cyder permissions system works, there is 
+Because of the way the Cyder permissions system works, [*description of `label` and `domain` thing*]
 
 Cyder DNS models that represent DNS records have an `fqdn` (fully-qualified domain name) field. Most also have a `label` and a `domain` field. A "label", in Cyder parlance, is the first label of a domain name.
 
