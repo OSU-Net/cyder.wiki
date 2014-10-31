@@ -8,7 +8,7 @@ Domains are organized hierarchically in a tree structure. It can be thought of a
 
 It can be convenient to specify domain names relative to some parent domain. For instance, within the subtree starting at `example.com.`, the *relative domain name* `www` can be used to refer to `www.example.com.`. Relative names never end in a period, since that is the mark of a fully-qualified name. Confusingly, the final period in a fully-qualified domain name is usually omitted.
 
-Data about a domain is contained within *resource records*. A record is associated with a domain and describes some aspect of it. For example, an `A` (address) record contains the IPv4 address to which that domain name corresponds.
+Data about a domain is contained within *resource records* (also called *DNS records*). A record is associated with a domain and describes some aspect of it. For example, an `A` (address) record contains the IPv4 address to which that domain name corresponds.
 
 A DNS server can be *authoritative* for a collection of domains, which means that it is the official source of information about them. A *zone* is a connected section of the DNS tree under the authority of a single DNS server. A zone begins at an `SOA` (start of authority) record on its topmost domain and ends where other zones start.
 
@@ -16,9 +16,11 @@ A DNS server can be *authoritative* for a collection of domains, which means tha
 
 Most DNS records correspond to a Cyder model with the same name. The exception is `AddressRecord`, which can represent either an `A` or an `AAAA` record.
 
-Cyder's terminology is nonstandard for unknown reasons.
+Cyder's terminology and object model is somewhat nonstandard. Cyder-specific terminology will be presented in quotes if it conflicts with accepted usage.
 
-Cyder DNS models that represent DNS records have an `fqdn` field
+Because of the way the Cyder permissions system works, there is 
+
+Cyder DNS models that represent DNS records have an `fqdn` (fully-qualified domain name) field. Most also have a `label` and a `domain` field. A "label", in Cyder parlance, is the first label of a domain name.
 
 ## Further reading
 
