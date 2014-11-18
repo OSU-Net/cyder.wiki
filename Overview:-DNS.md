@@ -18,7 +18,11 @@ Most DNS records correspond to a Cyder model with the same name. The exception i
 
 Cyder's terminology and object model is somewhat nonstandard. Cyder-specific terminology will be presented in quotes if it conflicts with accepted usage.
 
-A Cyder `Domain` object roughly corresponds to a DNS domain. However, because of the way the Cyder permissions system works, a DNS record object can be 
+A Cyder `Domain` object corresponds to a DNS domain. It stores a foreign key to its parent domain so that tree traversal is easier. Not every domain is represented by a `Domain` object, however.
+
+A Cyder *container* is used to restrict the creation, modification, and deletion of certain objects. A container can have zero or more users, and a user can be in zero or more containers. A container is related to zero or more `Domain` objects.
+
+To be able to create, modify, or delete an `AddressRecord`, `CNAME`, `MX`, `PTR`, `SRV`, `SSHFP`, or `TXT` object, a user must be in the 
 
 Cyder DNS models that represent DNS records have an `fqdn` (fully-qualified domain name) field. Most also have a `label` and a `domain` field. A "label", in Cyder parlance, is the first label of a domain name.
 
