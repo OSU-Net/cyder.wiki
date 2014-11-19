@@ -14,9 +14,9 @@ A DNS server can be *authoritative* for a collection of domains, which means tha
 
 ## Cyder and DNS
 
-Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which can represent either an `A` or an `AAAA` record, depending on the value of the `ip_type` field.
+Cyder's terminology differs somewhat from the standards documents on which its object model is based. This section attempts to disambiguate a term if its common usage differs from Cyder's usage.
 
-Cyder's terminology and object model is somewhat nonstandard. Cyder-specific terminology is presented in quotes if it conflicts with accepted usage. Cyder model names are shown in CapWords (as they appear in the source code).
+Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which can represent either an `A` or an `AAAA` record, depending on the value of the `ip_type` field.
 
 A Cyder container is used to restrict the creation, modification, and deletion of certain objects. A container can have zero or more users, and a user can be in zero or more containers. A container is related to zero or more `Domain` objects.
 
@@ -24,14 +24,9 @@ A Cyder Domain object corresponds to a DNS domain. It stores a foreign key to it
 
 A leaf domain (one with no children) does not need a Domain object, but all other domains do. This is a side-effect of the Cyder permission system. Cyder models AddressRecord, CNAME, MX, SRV, SSHFP, and TXT each have a `label` string field and a `domain` foreign key field. If an object's `label` field is not blank, it contains the first label of the object's domain and the `domain` field points to the parent Domain; in this case, the object's domain does not exist as a Domain object. For instance, if a record has a `label` of `foo` and a `domain` of `bar.qux`, its actual domain is `foo.bar.qux`. If an object's `label` is empty, its domain is the same as its `domain`. So, if a record has an empty `label` and a `domain` of `asdf.ghjk`, then its domain is `asdf.ghjk`.
 
-The Cyder models AddressRecord, CNAME, MX, SRV, SSHFP, and TXT represent DNS records. For each of these models, an object is attached to either a 
+In general, to be able to create, modify, or delete an AddressRecord, CNAME, MX, SRV, SSHFP, or TXT object, a user must be in the container to which the object's `domain` belongs.
 
-
-An object of one of these models is attached to a domain that either exists as a Cyder Domain or is an immediate child of one. These models each have a string `label` field and a `domain` foreign key. If an object is attached to a Cyder Domain, its `label` field is empty and its `domain` field points to the Domain. If it's attached to an immediate child of a Domain, its `domain` field points to the Domain and its `label` field contains the first label of the domain.
-
-In general, to be able to create, modify, or delete an `AddressRecord`, `CNAME`, `MX`, `PTR`, `SRV`, `SSHFP`, or `TXT` object, a user must be in the container to which the object's Domain belongs.
-
-Cyder DNS models that represent DNS records have an `fqdn` (fully-qualified domain name) field. Most also have a `label` and a `domain` field. A "label", in Cyder parlance, is the first label of a domain name.
+Cyder DNS models that represent DNS records have an `fqdn` (fully-qualified domain name) field.
 
 ## Further reading
 
