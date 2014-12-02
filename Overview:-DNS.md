@@ -16,7 +16,7 @@ A DNS server can be *authoritative* for a collection of domains, which means tha
 
 Cyder's terminology differs somewhat from the standards documents on which its object model is based. This section attempts to disambiguate a term if its common usage differs from Cyder's usage.
 
-Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which can represent either an `A` or an `AAAA` record, depending on the value of the `ip_type` field.
+Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which represents either an `A` or an `AAAA` record (depending on the value of the `ip_type` field) together with a `PTR` record.
 
 A Cyder container is used to restrict the creation, modification, and deletion of certain objects. A container can have zero or more users, and a user can be in zero or more containers. A container is related to zero or more `Domain` objects.
 
