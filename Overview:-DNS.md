@@ -18,7 +18,7 @@ Cyder's terminology differs somewhat from the standards documents on which its o
 
 Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which represents either an `A` or an `AAAA` record (depending on the value of the `ip_type` field) together with a `PTR` record.
 
-A Cyder container is used to restrict the creation, modification, and deletion of certain objects. A container can have zero or more users, and a user can be in zero or more containers. A container is related to zero or more `Domain` objects.
+A Cyder container is used to restrict the creation, modification, and deletion of certain objects. A container can have zero or more users, and a user can be in zero or more containers. A container is related to zero or more Domain objects.
 
 A Cyder Domain object corresponds to a DNS domain. It stores a foreign key to its parent domain (`master_domain`) to facilitate tree traversal.
 
