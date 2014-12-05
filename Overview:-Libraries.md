@@ -2,5 +2,5 @@
 - [Django](https://www.djangoproject.com/) is a web framework with an ORM and a form generator.
 - [EditableGrid](http://editablegrid.net/en) makes HTML tables editable.
 - [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. The Jinja2 template language includes HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
-- [jingo-minify](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
-- 
+- [Jingo](https://jingo.readthedocs.org/en/latest/) is a bridge between Django and Jinja2.
+- [`jingo-minify`](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
