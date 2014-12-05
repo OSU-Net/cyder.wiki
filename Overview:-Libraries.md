@@ -1,0 +1,6 @@
+- [Sass](http://sass-lang.com/) compiles Sass source files into CSS. Sass has some handy features that CSS doesn't.
+- [Django](https://www.djangoproject.com/) is a web framework with an ORM and a form generator.
+- [EditableGrid](http://editablegrid.net/en) makes HTML tables editable.
+- [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. The Jinja2 template language includes HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
+- [jingo-minify](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
+- 
