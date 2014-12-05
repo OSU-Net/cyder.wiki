@@ -13,5 +13,5 @@
 - [South](http://south.aeracode.org/) is a database migration library. It can automatically generate bi-directional schema migration scripts and allows us to move forward and backward in Cyder's schema history.
 
 ### Development
-- [`nose`](http://nose.readthedocs.org/en/latest/index.html) is a test framework for Python. It provides test discovery and a few other things.
+- [`nose`](http://nose.readthedocs.org/en/latest/index.html) is a test framework for Python. It provides test discovery and a few other things. (As far as I know, we don't use any `nose` features that aren't supported by something in the CPython standard library.)
 - [`django-nose`](https://github.com/django-nose/django-nose) provides Django integration for `nose`.
