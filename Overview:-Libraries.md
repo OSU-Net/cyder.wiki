@@ -4,3 +4,4 @@
 - [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. The Jinja2 template language includes HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
 - [Jingo](https://jingo.readthedocs.org/en/latest/) is a bridge between Django and Jinja2.
 - [`jingo-minify`](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
+- [Django REST framework](http://www.django-rest-framework.org/) is the library behind the Cyder REST API.
