@@ -2,14 +2,14 @@
 - [Django](https://www.djangoproject.com/) is a web framework with an ORM and a form generator.
 - [Django REST framework](http://www.django-rest-framework.org/) is the library behind the Cyder REST API.
 
-### Frontend
+### Web
 - [Sass](http://sass-lang.com/) compiles Sass source files into CSS. Sass has some handy features that CSS doesn't.
 - [EditableGrid](http://editablegrid.net/en) makes HTML tables editable.
 - [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. The Jinja2 template language includes HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
 - [Jingo](https://jingo.readthedocs.org/en/latest/) is a bridge between Django and Jinja2.
 - [`jingo-minify`](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
 
-### Backend
+### Database
 - [South](http://south.aeracode.org/) is a database migration library. It can automatically generate bi-directional schema migration scripts and allows us to move forward and backward in Cyder's schema history.
 
 ### Development
