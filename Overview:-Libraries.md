@@ -10,7 +10,7 @@
 - [`jingo-minify`](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
 
 ### Database
-- [South](http://south.aeracode.org/) is a database migration library. It can automatically generate bi-directional schema migration scripts and allows us to move forward and backward in Cyder's schema history.
+- [South](http://south.aeracode.org/) is a database migration library. It can automatically generate bi-directional schema migration scripts and allows us to move forward and backward in Cyder's schema history. (Data migrations are also supported but we don't use them very much.)
 
 ### Development
 - [`nose`](http://nose.readthedocs.org/en/latest/index.html) is a test framework for Python. It provides test discovery and a few other things. (As far as I know, we don't use any `nose` features that aren't supported by something in the CPython standard library.)
