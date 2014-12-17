@@ -1,8 +1,8 @@
 |object|user|admin|Cyder admin|
 |---|---|---|---|
 |container|R|R|RW|
-|container user|R|RW|RW|
-|container object|R|R|RW|
+|container–user membership|R|RW|RW|
+|container–object membership|R|R|RW|
 |VRF|R|R|RW|
 |network|R|R|RW|
 |range|R|R|RW|
