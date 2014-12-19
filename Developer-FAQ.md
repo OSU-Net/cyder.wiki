@@ -1,3 +1,3 @@
-### Every page of the web interface is unstyled
+### Q: Why is every page of the web interface unstyled?
 
-Sometimes Sass gets confused and generates empty CSS files. Remove every untracked CSS file in `media/css/` and refresh the page a couple times.
+**A:** Sometimes Sass gets confused and generates empty CSS files. Remove every untracked CSS file in `media/css/` and refresh the page a couple times.
