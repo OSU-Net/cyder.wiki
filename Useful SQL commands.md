@@ -1,4 +1,4 @@
-### Select pairs of dynamic interfaces with the same hostname
+### Select pairs of enabled dynamic interfaces with the same hostname
 
 ```sql
 select i1.id, s1.id, s1.name, d1.name, s2.id, s2.name, i2.id from
@@ -10,5 +10,5 @@ select i1.id, s1.id, s1.name, d1.name, s2.id, s2.name, i2.id from
   inner join dynamic_interface as i2 on s2.id = i2.system_id
   inner join `range` as r2 on i2.range_id = r2.id
   inner join domain as d2 on r2.domain_id = d2.id
-  where d1.id = d2.id;
+  where d1.id = d2.id and i1.dhcp_enabled and i2.dhcp_enabled;
 ```
