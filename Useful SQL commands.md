@@ -1,4 +1,4 @@
-### Dynamic interfaces with the same hostname
+### Select dynamic interfaces with the same hostname
 
 ```sql
 select i1.id, s1.id, s1.name, d1.name, s2.id, s2.name, i2.id from
