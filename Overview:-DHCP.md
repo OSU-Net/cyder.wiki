@@ -26,7 +26,7 @@ Certain Cyder objects correspond directly or indirectly to DHCP configuration de
 
 Some objects have a `dhcp_enabled` field. If it's false, the object is omitted from the configuration file.
 
-Certain DHCP parameters are automatically inserted into particular declarations. However, many Cyder objects that correspond to DHCP declarations allow a user to specify custom parameters via EAV objects. In Cyder terminology, a "option" is a DHCP parameter that specifies a DHCP option to send to clients to which it applies; a "statement" is a parameter that is not an "option".
+Certain DHCP parameters are automatically inserted into particular declarations. However, many Cyder objects that correspond to DHCP declarations allow a user to specify custom parameters via EAV objects. In Cyder terminology, an "option" is a DHCP parameter that specifies a DHCP option to send to clients to which it applies; a "statement" is a parameter that is not an "option".
 
 #### Interfaces
 
