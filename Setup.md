@@ -33,7 +33,7 @@ sudo service mysqld start
 sudo gem install sass
         ```
 
-- Read [the Maintain migration docs](Overview:-Migration) and decide on a *MIGRATION_USER* and *MIGRATION_DB*. Create a database and a user with those names and grant the user full permissions on the database. They'll be shared among all the Cyder instances.
+- Read [[the Maintain migration docs|Overview: Migration]] and decide on a *MIGRATION_USER* and *MIGRATION_DB*. Create a database and a user with those names and grant the user full permissions on the database. They'll be shared among all the Cyder instances.
 
 - (*optional but highly recommended*) Create a database named `maintain` and grant *MIGRATION_USER* full permissions on the database. Then copy the Maintain database into it:
 
