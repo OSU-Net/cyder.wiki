@@ -11,7 +11,7 @@
 
         On Fedora:
 
-        ```
+        ```none
 sudo yum install python-devel openldap-devel cyrus-sasl-devel openssl-devel python-pip community-mysql
 sudo yum install community-mysql-devel community-mysql-server MySQL-python gcc rubygems bind
 sudo systemctl start mysqld
@@ -24,20 +24,35 @@ sudo apt-get install python-dev libldap2-dev libsasl2-dev libssl-dev rubygems
 sudo service mysqld start
         ```
 
-    - Ruby gems (***FIXME: this should be in a Gemfile, not manual***):
+    - Ruby gems (***FIXME: this should go in a Gemfile***):
         - `sass` (***FIXME: pin version***)
 
-    ```
-sudo gem install sass
-    ```
+        With the `gem` program installed:
 
-- Install Cyder (see "Per-instance setup" below) and use that instance to copy and sanitize data from Maintain's database to *MIGRATION\_DB*.
+        ```none
+sudo gem install sass
+        ```
+
+- Read [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) and decide on a *MIGRATION_USER* and *MIGRATION_DB* to use for every Cyder instance on this machine. Create a database and a user with those names and grant the user full permissions on the database.
+
+- (*optional but highly recommended*) Create a database named `maintain` and grant *MIGRATION_USER* full permissions on the database. Then copy the Maintain database into it:
+
+```none
+mysqldump -h db.nws.oregonstate.edu -u maintain_sb -p maintain --single-transaction --ignore-table=maintain.bandwidth_usage --ignore-table=maintain.session --ignore-table=maintain.host_history >maintain-dump.sql
+mysql maintain -u $MIGRATION_USER <maintain-dump.sql
+```
+
+- Install Cyder (see "Per-instance setup" below). Then run the following command in that instance to copy and sanitize data from Maintain's database into *MIGRATION\_DB*:
+
+    ```none
+./manage.py maintain_migrate -q
+    ```
 
 # Per-instance setup
 
 - Clone the repo:
 
-    ```
+    ```none
 git clone 'git@github.com:OSU-Net/cyder.git'
 cd cyder
     ```
@@ -52,37 +67,31 @@ virtualenv .env
 
 - Install submodules and other dependencies:
 
-    ```
+    ```none
 git submodule update --init --recursive
 pip install -r requirements/dev.txt
     ```
-- Configure Cyder
+- Configure Cyder:
 
-    ```
+    ```none
 cp cyder/settings/local.py-dist cyder/settings/local.py
 sed -i "s|SASS_BIN = '[^']*'|SASS_BIN = '`which sass`'|" cyder/settings/local.py
     ```
-    
+
     Then set the *MIGRATION* settings appropriately. See [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) for details.
 
 - Create an empty database for Cyder. (A separate user is recommended.) Enter database settings into `cyder/settings/local.py` in `DATABASES['default']`.
 
 - Bring database schema up to date:
 
-    ```
+    ```none
 yes no | ./manage.py syncdb
 ./manage.py migrate cyder
     ```
 
-- Copy data from Maintain's database into *MIGRATION\_DB* and sanitize it:
-
-    ```
-./manage.py maintain_migrate -q
-    ```
-
 - Migrate data from *MIGRATION\_DB* to Cyder:
 
-    ```
+    ```none
 ./manage.py maintain_migrate -t
     ```
 
@@ -90,7 +99,7 @@ yes no | ./manage.py syncdb
 
 - (*optional*) Install a PEP8 linter as a git pre-commit hook:
 
-    ```
+    ```none
 pip install git+https://github.com/jbalogh/check.git#egg=check
 cp requirements/.pre-commit .git/hooks/pre-commit
     ```
