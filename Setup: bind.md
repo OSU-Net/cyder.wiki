@@ -8,11 +8,13 @@
 
 - Start `named` (using systemctl or whatever)
 
-- Generate /etc/rndc.key
+- Generate `/etc/rndc.key`:
 
     ```text
 # rndc-confgen -a
     ```
+
+**SPECIAL WARNING: Make sure your bind config is set up to allow underscores in hostnames, or else the check-name validation can cause bind to ignore entire zone files.**
 
 ## Fixing errors
 
