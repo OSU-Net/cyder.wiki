@@ -1,10 +1,8 @@
-## Verbose version
+## Overview
 
-### Overview
+A DHCP client consists of a network interface and a DHCP client program. . Every network interface has a unique MAC address, which the DHCP server uses to identify and keep track of the client.
 
-A DHCP client consists of a network interface and a DHCP client program that interacts with a DHCP server. Every network interface has a unique MAC address, which the DHCP server uses to identify and keep track of the client.
-
-### `dhcpd` configuration files
+## `dhcpd` configuration files
 
 A `dhcpd` configuration file describes network topology and tells the server whether and how to assign an IP address to each client. It also specifies DHCP options to send to particular clients when they request an address; these options can help clients that lack persistent storage to configure themselves. For instance, Avaya VoIP phones need to be told which VLAN to operate on.
 
@@ -52,11 +50,11 @@ A Cyder workgroup is built into a `group`. A comment after the opening brace spe
     - a `hardware ethernet` parameter built from the MAC address of the interface
     - for a static interface, a `fixed-address` parameter built from the IP address of the interface
 
-### VRFs
+#### VRFs
 
 A Cyder VRF is built into a `class` with the same name as the VRF; the `class` is accompanied by `subclass` parameters that cause the `class` to match any enabled interface in a range in a network in that VRF.
 
-## Terse version
+## Old summary (possibly out of date)
 
 Scopes:
  * DHCP options are assigned in this order: global, subnet, workgroup, host
