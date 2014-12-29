@@ -18,7 +18,7 @@ A `group` declaration is just a container for declarations and statements. Cyder
 
 A `host` declaration describes a client, uniquely identifying it and optionally specifying DHCP options to pass to it whenever it requests an IP. If a client doesn't need a static IP address and doesn't need the server to send it any special DHCP options, it does not require a `host` declaration — the client can still be included in `class`es and those `class`es can be allowed in `pool`s. A `host` corresponds to a Cyder static or dynamic interface.
 
-### Cyder and DHCP
+## Cyder and DHCP
 
 Certain Cyder objects correspond directly or indirectly to DHCP configuration declarations or parameters. When `dhcp_build` is run, those objects are built into a config file. (At OSU, this file is named `dhcpd.conf.data` and is `include`d into the main config file, `dhcpd.conf`, along with other files that aren't built by Cyder.)
 
