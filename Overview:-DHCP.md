@@ -1,6 +1,6 @@
 ## Overview
 
-A DHCP client consists of a network interface and a DHCP client program. . Every network interface has a unique MAC address, which the DHCP server uses to identify and keep track of the client.
+A DHCP client consists of a network interface and a DHCP client program. The client negotiates with a DHCP server to acquire an IP address. Every network interface has a unique MAC address, which the server uses to identify and keep track of the client.
 
 ## `dhcpd` configuration files
 
