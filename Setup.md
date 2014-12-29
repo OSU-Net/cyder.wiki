@@ -100,6 +100,6 @@ yes no | ./manage.py syncdb
 - (*optional*) Install a PEP8 linter as a git pre-commit hook:
 
     ```none
-pip install git+https://github.com/jbalogh/check.git#egg=check
+pip install git+git://github.com/jbalogh/check.git#egg=check
 cp requirements/.pre-commit .git/hooks/pre-commit
     ```
