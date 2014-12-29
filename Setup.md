@@ -1,30 +1,39 @@
-### Dependencies
+# Per-machine setup
 
-##### Linux packages
+- Install dependencies:
+    - Linux packages:
+        - the CPython C headers and development libraries
+        - the MySQL C headers and development libraries
+        - `gcc`
+        - `bind` v9 (the Berkeley Internet Name Daemon)
+        - `pip` (the Python package manager)
+        - a few other packages (***FIXME***)
 
-- Fedora:
+        On Fedora:
 
-    ```
+        ```
 sudo yum install python-devel openldap-devel cyrus-sasl-devel openssl-devel python-pip community-mysql
 sudo yum install community-mysql-devel community-mysql-server MySQL-python gcc rubygems bind
 sudo systemctl start mysqld
-    ```
+        ```
 
-- Debian (partial list):
+        On Debian:
 
-    ```
+        ```
 sudo apt-get install python-dev libldap2-dev libsasl2-dev libssl-dev rubygems
+sudo service mysqld start
+        ```
+
+    - Ruby gems (***FIXME: this should be in a Gemfile, not manual***):
+        - `sass` (***FIXME: pin version***)
+
+    ```
+sudo gem install sass
     ```
 
-<!-- TODO: add MySQL, pip, etc. -->
+- Install Cyder (see "Per-instance setup" below) and use that instance to copy and sanitize data from Maintain's database to *MIGRATION\_DB*.
 
-##### Miscellaneous
-
-```
-sudo gem install sass
-```
-
-### Setup
+# Per-instance setup
 
 - Clone the repo:
 
@@ -33,7 +42,7 @@ git clone 'git@github.com:OSU-Net/cyder.git'
 cd cyder
     ```
 
-- Set up virtualenv (recommended):
+- (*optional but recommended*) Set up virtualenv:
 
     ```
 virtualenv .env
@@ -47,7 +56,7 @@ virtualenv .env
 git submodule update --init --recursive
 pip install -r requirements/dev.txt
     ```
-- Set up settings
+- Configure Cyder
 
     ```
 cp cyder/settings/local.py-dist cyder/settings/local.py
@@ -56,26 +65,30 @@ sed -i "s|SASS_BIN = '[^']*'|SASS_BIN = '`which sass`'|" cyder/settings/local.py
     
     Then set the *MIGRATION* settings appropriately. See [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) for details.
 
-- Create an empty database for Cyder. (A separate user is recommended.) Enter database settings into `cyder/settings/local.py`.
+- Create an empty database for Cyder. (A separate user is recommended.) Enter database settings into `cyder/settings/local.py` in `DATABASES['default']`.
 
 - Bring database schema up to date:
 
     ```
-./manage.py syncdb
+yes no | ./manage.py syncdb
 ./manage.py migrate cyder
     ```
-    
-    Creating a superuser is unnecessary—Cyder comes with a test superuser named `test_superuser`.
 
-- Copy data from Maintain's database into *MIGRATION\_DB* and sanitize it, then migrate data from *MIGRATION\_DB* to Cyder:
+- Copy data from Maintain's database into *MIGRATION\_DB* and sanitize it:
 
     ```
-./manage.py maintain_migrate -qt
+./manage.py maintain_migrate -q
     ```
 
-### Optional setup
+- Migrate data from *MIGRATION\_DB* to Cyder:
 
-- Install a PEP8 linter as a git pre-commit hook:
+    ```
+./manage.py maintain_migrate -t
+    ```
+
+    You can combine this into the previous step if you want.
+
+- (*optional*) Install a PEP8 linter as a git pre-commit hook:
 
     ```
 pip install git+https://github.com/jbalogh/check.git#egg=check
