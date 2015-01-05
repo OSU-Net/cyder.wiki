@@ -1,3 +1,6 @@
+R = read
+RW = read, create, update, or delete
+
 |object|user|admin|Cyder admin|
 |---|---|---|---|
 |container|R|R|RW|
