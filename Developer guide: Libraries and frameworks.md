@@ -6,7 +6,7 @@
 
 ##### Serverside
 - [Sass](http://sass-lang.com/) compiles Sass source files into CSS. Sass has some handy features that CSS doesn't.
-- [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. The Jinja2 template language includes HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
+- [Jinja2](http://jinja.pocoo.org/docs/dev/) compiles Jinja2 templates into HTML. Features of the Jinja2 template language include HTML escaping, macros, Python object attribute access, and an extensible collection of text filters.
 - [Jingo](https://jingo.readthedocs.org/en/latest/) is a bridge between Django and Jinja2.
 - [`jingo-minify`](https://github.com/jsocol/jingo-minify) primarily serves to minify CSS and JS. It also invokes Sass for us. A more informative description would be useful.
 
