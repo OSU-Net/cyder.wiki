@@ -20,4 +20,4 @@ If you prefer friendlier test errors and failures and less verbose output, consi
 
 ### Writing tests
 
-All test classes should inherit from `cyder.base.tests.TestCase` unless there's a good reason they shouldn't. Each test should have a docstring that describes the test's purpose. Comments are also very helpful, especially when it's unclear what a test is testing.
+All test classes should inherit from `cyder.base.tests.TestCase` unless there's a good reason not to. Each test should have a docstring that describes the test's purpose. Comments are also very helpful, especially when it's unclear what a test is testing.
