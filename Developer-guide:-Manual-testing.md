@@ -6,4 +6,4 @@ There's an RDP server with IE 11 at `nws-term4.nws.oregonstate.edu`. Connect to 
 
 or with `xfreerdp` like this:
 
-`xfreerdp -g 1800x900 nws-term4.nws.oregonstate.edu`
+`xfreerdp -d ONID -u $username -g 1800x900 nws-term4.nws.oregonstate.edu`
