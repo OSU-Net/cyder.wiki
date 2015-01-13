@@ -1,3 +1,3 @@
 ### VLANs
 
-A VLAN contains one IPv4 subnet and one IPv6 subnet.
+A VLAN contains at most one IPv4 subnet and at most one IPv6 subnet.
