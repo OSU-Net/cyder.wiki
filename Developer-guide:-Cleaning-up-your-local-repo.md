@@ -1,0 +1,3 @@
+- Look for untracked files and directories by running `git ls-files --others --exclude-standard --directory`. (Files named in `.gitignore` are not shown.)
+- Upgrade Python packages by running `pip install -Ur requirements/dev.txt`.
+- Prune local branches whose remote branches were deleted by running `git remote prune origin`. (Replace `origin` with whatever your fork's remote is named.)
