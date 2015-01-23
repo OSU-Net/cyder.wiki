@@ -1,7 +1,7 @@
 ### Databases
 
 - The Maintain database is set in `OTHER_DATABASES['maintain']`. The official Maintain database is named `maintain` and is located on the host `db.nws.oregonstate.edu`. Contact a Cyder developer for the credentials for read-only access to the database.
-- The Maintain sandbox database (set in `OTHER_DATABASES['maintain_sb']` and conventionally named `maintain_sb`) holds a sanitized version of the Maintain database. This database should be on your development machine. The name is unfortunate. Please suggest a better name if you can think of one.
+- The Maintain *sandbox* database (set in `OTHER_DATABASES['maintain_sb']` and conventionally named `maintain_sb`) holds a sanitized version of the Maintain database. This database should be on your development machine. The name is unfortunate. Please suggest a better name if you can think of one.
 
 ### Migration
 
