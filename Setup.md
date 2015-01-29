@@ -33,16 +33,13 @@ sudo service mysqld start
 sudo gem install sass
         ```
 
-- Read [[the Maintain migration docs|Overview: Migration]] and decide on a *MIGRATION_USER* and *MIGRATION_DB*. Create a database and a user with those names and grant the user full permissions on the database. They'll be shared among all the Cyder instances.
+- Read [[the Maintain migration docs|Overview: Migration]]. The easiest setup is to use the `maintain` database on `db.nws.oregonstate.edu` and a local `maintain_sb` database (shared among all Cyder instances on your machine). Set `OTHER_DATABASES['maintain']` and `OTHER_DATABASES['maintain_sb']` appropriately.
 
-- (*optional but highly recommended*) Create a database named `maintain` and grant *MIGRATION_USER* full permissions on the database. Then copy the Maintain database into it:
+- Install Cyder (see "Per-instance setup" below).
 
-```none
-mysqldump -h db.nws.oregonstate.edu -u maintain_sb -p maintain --single-transaction --ignore-table=maintain.bandwidth_usage --ignore-table=maintain.session --ignore-table=maintain.host_history >maintain-dump.sql
-mysql maintain -u $MIGRATION_USER <maintain-dump.sql
-```
+- Read [[the Maintain migration docs|Overview: Migration]]. The easiest setup is to use the `maintain` database on `db.nws.oregonstate.edu` and a local `maintain_sb` database (shared among all Cyder instances on your machine). Set `OTHER_DATABASES['maintain']` and `OTHER_DATABASES['maintain_sb']` appropriately.
 
-- Install Cyder (see "Per-instance setup" below). Then run the following command in that instance to copy and sanitize data from Maintain's database into *MIGRATION\_DB*:
+- Run the following command in the instance you just installed to copy and sanitize data from Maintain's database into `maintain_sb`:
 
     ```none
 ./manage.py maintain_migrate -q
@@ -80,22 +77,11 @@ sed -i "s|SASS_BIN = '[^']*'|SASS_BIN = '`which sass`'|" cyder/settings/local.py
 
     Then set the *MIGRATION* settings appropriately. See [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) for details.
 
-- Create an empty database for Cyder. (A separate user is recommended.) Enter database settings into `cyder/settings/local.py` in `DATABASES['default']`.
+- Enter database settings into `cyder/settings/local.py` in `DATABASES['default']`. (You don't need to create the database in this step.)
 
-- Bring database schema up to date:
+- Run `bin/recreate_database.sh` to create the database and load initial data.
 
-    ```none
-yes no | ./manage.py syncdb
-./manage.py migrate cyder
-    ```
-
-- Migrate data from *MIGRATION\_DB* to Cyder:
-
-    ```none
-./manage.py maintain_migrate -t
-    ```
-
-    You can combine this into the previous step if you want.
+- Run `./manage.py maintain_migrate -t` to migrate data from `maintain_sb` to Cyder.
 
 - (*optional*) Install a PEP8 linter as a git pre-commit hook:
 
