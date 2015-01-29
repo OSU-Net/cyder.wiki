@@ -52,7 +52,7 @@ git clone 'git@github.com:OSU-Net/cyder.git'
 cd cyder
     ```
 
-- (*optional but recommended*) Set up virtualenv:
+- (*optional but recommended*) Set up a virtualenv:
 
     ```
 virtualenv .env
