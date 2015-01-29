@@ -33,8 +33,6 @@ sudo service mysqld start
 sudo gem install sass
         ```
 
-- Read [[the Maintain migration docs|Overview: Migration]]. The easiest setup is to use the `maintain` database on `db.nws.oregonstate.edu` and a local `maintain_sb` database (shared among all Cyder instances on your machine). Set `OTHER_DATABASES['maintain']` and `OTHER_DATABASES['maintain_sb']` appropriately.
-
 - Install Cyder (see "Per-instance setup" below).
 
 - Read [[the Maintain migration docs|Overview: Migration]]. The easiest setup is to use the `maintain` database on `db.nws.oregonstate.edu` and a local `maintain_sb` database (shared among all Cyder instances on your machine). Set `OTHER_DATABASES['maintain']` and `OTHER_DATABASES['maintain_sb']` appropriately.
