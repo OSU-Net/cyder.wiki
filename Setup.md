@@ -75,9 +75,9 @@ cp cyder/settings/local.py-dist cyder/settings/local.py
 sed -i "s|SASS_BIN = '[^']*'|SASS_BIN = '`which sass`'|" cyder/settings/local.py
     ```
 
-    Then set the *MIGRATION* settings appropriately. See [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) for details.
+    Then set the `OTHER_DATABASES` settings appropriately. See [the Maintain migration docs](https://github.com/OSU-Net/cyder/wiki/Overview:-Migration) for details.
 
-- Enter database settings into `cyder/settings/local.py` in `DATABASES['default']`. (You don't need to create the database in this step.)
+- Enter Cyder database settings into `cyder/settings/local.py` in `DATABASES['default']`. (You don't need to create the database in this step.)
 
 - Run `bin/recreate_database.sh` to create the database and load initial data.
 
