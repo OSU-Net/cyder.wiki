@@ -24,4 +24,4 @@ EDIT FORM TESTS:
 
 OBJECT FORM TESTS:
 - click "Cancel" -- form slides back up
-- every field is clickable if not grayed out
+- every field is clickable and editable if not grayed out
