@@ -11,14 +11,14 @@ for type in [container, address record, CNAME, domain, NS, MX, PTR, SOA, SRV, SS
 
 CREATION FORM TESTS:
 - do OBJECT FORM TESTS
-- input valid data, click "Create {type}" button in form -- object is created, nav to list page
-- input invalid data, click "Create {type}" button in form -- error message(s) should be shown
-- input invalid data, click "Create {type}" button in form, correct invalid data, click "Create {type}" in form -- object is created, nav to list page
+- input valid data, click "Create {type}" button in form -- object is created
+- input invalid data, click "Create {type}" button in form -- error message(s) are shown
+- input invalid data, click "Create {type}" button in form, correct invalid data, click "Create {type}" in form -- object is created
 
 EDIT FORM TESTS:
 - do OBJECT FORM TESTS
 - input valid data, click "Create {type}" button in form -- object should be created/updated
-- input invalid data, click "Create {type}" button in form -- error message(s) should be shown
+- input invalid data, click "Create {type}" button in form -- error message(s) are shown
 - input invalid data, click "Create {type}" button in form, correct invalid data, click "Create {type}" button in form -- object should be created/updated
 
 
