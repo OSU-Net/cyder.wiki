@@ -1,4 +1,4 @@
-As of this commit, Cyder's test coverage is far from complete. However, it's still important to run tests before merging a topic branch.
+As of this commit, Cyder's test coverage is far from complete. However, it's still important to run tests before merging a branch that touches any code or configuration.
 
 ### Running tests
 
