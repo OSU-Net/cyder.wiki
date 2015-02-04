@@ -1,13 +1,13 @@
-for "global" container and at least one other container:
-    for type in [container, address record, CNAME, domain, NS, MX, PTR, SOA, SRV, SSHFP, TXT, dynamic interface, static interface, network, range, site, VLAN, VRF, workgroup]:
-    - go to list page
-        - click "Create {type}" button -- form slides down
-            - fields have default values
-            - do CREATION FORM TESTS
-            - input data, click same "Create {type}" button, click again -- form slides up then back down, fields have default values
-        - click info button next to an object -- nav to detail page
-        - click edit button next to an object
-            - do EDIT FORM TESTS
+- for "global" container and at least one other container
+    - for type in [container, address record, CNAME, domain, NS, MX, PTR, SOA, SRV, SSHFP, TXT, dynamic interface, static interface, network, range, site, VLAN, VRF, workgroup]:
+        - go to list page
+            - click "Create {type}" button -- form slides down
+                - fields have default values
+                - do CREATION FORM TESTS
+                - input data, click same "Create {type}" button, click again -- form slides up then back down, fields have default values
+            - click info button next to an object -- nav to detail page
+            - click edit button next to an object
+                - do EDIT FORM TESTS
 
 
 CREATION FORM TESTS:
