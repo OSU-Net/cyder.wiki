@@ -1,4 +1,4 @@
-- for "global" container and at least one other container
+- for "global" container and at least one other container:
     - for type in [container, address record, CNAME, domain, NS, MX, PTR, SOA, SRV, SSHFP, TXT, dynamic interface, static interface, network, range, site, VLAN, VRF, workgroup]:
         - go to list page
             - click "Create {type}" button -- form slides down
