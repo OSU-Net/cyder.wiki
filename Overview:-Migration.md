@@ -8,3 +8,5 @@
 `manage.py maintain_migrate -q` truncates the sandbox database, copies some data from the Maintain database to the sandbox database, and fixes some inconsistencies that interfere with `maintain_migrate -t`. It typically takes a few seconds.
 
 `manage.py maintain_migrate -t` migrates data from the sandbox database to the Cyder database. It typically takes several hours.
+
+`manage.py tiny_migrate $file ...` migrates data from the `tinydns` config files named on the command line.
