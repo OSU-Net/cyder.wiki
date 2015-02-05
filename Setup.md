@@ -81,7 +81,7 @@ sed -i "s|SASS_BIN = '[^']*'|SASS_BIN = '`which sass`'|" cyder/settings/local.py
 
 - Run `./manage.py maintain_migrate -t` to migrate data from `maintain_sb` to Cyder.
 
-- Copy the files `dns-header` and `dns-footer` from Maintain to your machine and pass `./manage.py tiny_migrate $header $footer` the file names.
+- Copy the files `dns-header` and `dns-footer` from Maintain to your machine and pass the file names to `./manage.py tiny_migrate $header $footer`.
 
 - (*optional*) Install a PEP8 linter as a git pre-commit hook:
 
