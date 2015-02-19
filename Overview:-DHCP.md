@@ -6,7 +6,7 @@ A DHCP client consists of a network interface and a DHCP client program. The cli
 
 A `dhcpd` configuration file describes network topology and tells the server whether and how to assign an IP address to each client. It also specifies DHCP options to send to particular clients when they request an address; these options can help clients that lack persistent storage to configure themselves. For instance, Avaya VoIP phones need to be told which VLAN to operate on.
 
-A `dhcpd` configuration file consists of parameters and declarations. A parameter instructs the server to behave in a certain way. For instance, the `option` parameter describes a DHCP option that will be sent to each of the clients that the parameter applies to. A declaration can contain parameters and other declarations, and is generally used for grouping things. Parameters in a parent declaration apply to all of the child declarations.
+A `dhcpd` configuration file consists of parameters and declarations. A parameter instructs the server to behave in a certain way. For instance, the `option` parameter specifies information that will be sent to each client to which the parameter applies. A declaration can contain parameters and other declarations, and is generally used for grouping things. Parameters in a parent declaration apply to all of the child declarations.
 
 A `subnet` or `subnet6` declaration describes a subnet with a particular network address and netmask. `subnet` means the network is IPv4, and `subnet6` means it's IPv6. A `subnet` or `subnet6` corresponds to a Cyder network.
 
@@ -25,6 +25,36 @@ Certain Cyder objects correspond directly or indirectly to DHCP configuration de
 Some objects have a `dhcp_enabled` field. If it's false, the object is omitted from the configuration file.
 
 Certain DHCP parameters are automatically inserted into particular declarations. However, many Cyder objects that correspond to DHCP declarations allow a user to specify custom parameters via EAV objects. In Cyder terminology, an "option" is a DHCP parameter that specifies a DHCP option to send to clients to which it applies; a "statement" is a parameter that is not an "option".
+
+#### Sample DHCP configuration file
+
+Here's a sample DHCP config that Cyder might build:
+
+```none
+class "foo:10.0.0.2:10.0.0.254" {
+        match hardware;
+}
+subclass "foo:10.0.0.2:10.0.0.254" 1:bb:bb:bb:bb:bb:bb;
+subclass "foo:10.0.0.2:10.0.0.254" 1:cc:cc:cc:cc:cc:cc;
+subnet 10.0.0.0 netmask 255.255.255.0 {
+        option routers 10.0.0.1;
+        pool {
+                range 10.0.0.2 10.0.0.254;
+                allow members of "orst:10.0.0.2:10.0.0.254";
+        }
+}
+group { #bar
+        option time-servers time.example.com;
+        host glub1.example.com {
+                hardware ethernet bb:bb:bb:bb:bb:bb;
+        }
+        host glub2.example.com {
+                hardware ethernet cc:cc:cc:cc:cc:cc;
+        }
+}
+```
+
+***TODO: Explain***
 
 #### Interfaces
 
