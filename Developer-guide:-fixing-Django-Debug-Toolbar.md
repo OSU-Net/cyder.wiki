@@ -25,7 +25,3 @@ DEBUG_TOOLBAR_CONFIG = {
     'ENABLE_STACKTRACES' : True,
 }
 ```
-
-Next, launch cyder and open it in your browser. Because of a class name conflict, the toolbar will not immediately display. The quickest way to resolve this is to right click and go into your web browser's dev console (usually found under the name "inspect element", it's also usually available under some kind of developer menu. Hamburger menu->"Developer"->"Inspector" in Firefox, Hamburger menu->"More tools"->"Developer tools" in Chrome. Both Firefox and Chrome also display this pane with the shortcut Ctrl-Shift-I.)
-
-The element you're looking for is at the bottom of the page. It is a top level div after the `footer` div, with class `load`. Inside this div should be a style element, script element, and a div with id `djDebug`. Select the outermost div with class `load` and delete the class from the element. Now the toolbar should be visible.
