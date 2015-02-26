@@ -1,6 +1,4 @@
-Enabling Django Debug Toolbar is kind of a pain.
-
-First, in `settings.local`, be sure that `'debug_toolbar.middleware.DebugToolbarMiddleware'` is in your `MIDDLEWARE_CLASSES`. The other config stuff should already be included, but just to be safe you might check that the following code is in your `settings.local`.
+In `settings.local`, be sure that `'debug_toolbar.middleware.DebugToolbarMiddleware'` is in your `MIDDLEWARE_CLASSES`. The other config stuff should already be included, but just to be safe you might check that the following code is in your `settings.local`.
 
 ```python
 def custom_show_toolbar(request):
