@@ -1,4 +1,4 @@
-(**Note: Every step is important. Don't skip any unless it's marked optional or you know why you're skipping it.**)
+(**Note: Every step is important. Don't skip one unless it's marked optional or you know why you're skipping it.**)
 
 # Per-machine setup
 
