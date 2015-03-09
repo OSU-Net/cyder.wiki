@@ -22,7 +22,7 @@ sudo systemctl start mysqld
         On Debian:
 
         ```
-sudo apt-get install python-dev libldap2-dev libsasl2-dev libssl-dev rubygems
+sudo apt-get install python-dev libldap2-dev libsasl2-dev libssl-dev rubygems libmysqlclient-dev python-pip
 sudo service mysqld start
         ```
 
