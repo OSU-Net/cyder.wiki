@@ -1,2 +1,2 @@
-- A user can only create, edit, and delete objects in one of their containers.
-- A user can only associate an object with an object in one of their containers.
+- A user can only create, edit, and delete objects that belong to one of their containers.
+- A user can only associate an object with an object that belongs to one of their containers.
