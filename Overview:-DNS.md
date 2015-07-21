@@ -14,6 +14,8 @@ A DNS server can be *authoritative* for a collection of domains, which means tha
 
 ## Cyder and DNS
 
+### Cyder overview
+
 Cyder's terminology differs somewhat from the standards documents on which its object model is based. This section attempts to disambiguate a term if its common usage differs from Cyder's usage.
 
 Most DNS records correspond to a Cyder model with the same name. The exception is AddressRecord, which represents either an `A` or an `AAAA` record (depending on the value of the `ip_type` field) together with a `PTR` record.
@@ -25,6 +27,10 @@ A Cyder Domain object corresponds to a DNS domain. It stores a foreign key to it
 A leaf domain (one with no children) does not need a Domain object, but all other domains do. This is a side-effect of the Cyder permission system. The Cyder models AddressRecord, CNAME, MX, SRV, SSHFP, and TXT each have a `label` string field and a `domain` foreign key field to the Domain model. If an object's `label` field is not blank, it contains the first label of the object's DNS domain and the `domain` field points to the parent Domain; in this case, the object's DNS domain does not exist as a Domain object. For instance, if a record has a `label` field of `foo` and a `domain` field of `bar.qux`, its actual DNS domain is `foo.bar.qux`. If an object's `label` field is empty, its domain is the same as its `domain` field. So, if a record has an empty `label` field and a `domain` field of `asdf.ghjk`, then its DNS domain is `asdf.ghjk`. The models mentioned also have an `fqdn` field, which holds an object's DNS domain name.
 
 In general, to be able to create, modify, or delete an AddressRecord, CNAME, MX, SRV, SSHFP, or TXT object, a user must be a member of the container to which the object's `domain` belongs.
+
+### Round-robin DNS
+
+To allow for round-robin DNS, it's permitted for multiple AddressRecord objects to have the same name and different IPs, in which case each AddressRecord will generate its own `A`/`AAAA` record.
 
 ## Further reading
 
